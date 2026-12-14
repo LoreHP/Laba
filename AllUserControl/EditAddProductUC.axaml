@@ -1,0 +1,102 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"             
+             xmlns:vm="using:obuv.AllUserControl"
+             xmlns:entities="using:obuv.Entities"
+             x:Class="obuv.AllUserControl.EditAddProductUC"
+             x:DataType="vm:EditAddProductUC"
+             FontFamily="Calibri"
+             Background="#FFFFFF"
+             mc:Ignorable="d">
+
+    <ScrollViewer>
+        <Border Background="#FFFFFF" BorderBrush="#141414" BorderThickness="3" Padding="25" Margin="20" 
+                HorizontalAlignment="Center" VerticalAlignment="Center">
+            <StackPanel Orientation="Vertical" Spacing="12" Width="430">
+                <Border Background="#141414" Padding="10,6">
+                    <TextBlock Text="КАРТОЧКА_ТОВАРА // РЕДАКТОР" FontSize="17" FontWeight="Bold" 
+                               HorizontalAlignment="Center" Foreground="#D4FF00"/>
+                </Border>
+
+                <Border BorderBrush="#141414" BorderThickness="2" Background="#F4F1EA" Padding="6" HorizontalAlignment="Center">
+                    <Image Name="ProductImage" Width="120" Height="120"/>
+                </Border>
+                <Button Name="SelectImageButton" Click="SelectImageButton_OnClick" Content="[ ЗАГРУЗИТЬ ФОТО ]" 
+                        Background="#D4FF00" Foreground="#141414" FontWeight="Bold" BorderBrush="#141414" BorderThickness="2" CornerRadius="0" HorizontalAlignment="Center"/>
+
+                <StackPanel Spacing="4">
+                    <TextBlock Text="НАИМЕНОВАНИЕ *" FontWeight="Bold"/>
+                    <TextBox Name="NameTextBox" Text="{Binding _product.Title}" Background="#F4F1EA" BorderBrush="#141414" BorderThickness="2" CornerRadius="0"/>
+                </StackPanel>
+
+                <StackPanel Spacing="4">
+                    <TextBlock Text="ЦЕНА (РУБ.) *" FontWeight="Bold"/>
+                    <NumericUpDown Name="PriceBox" Value="{Binding _product.Price}" Minimum="0" FormatString="0.00" Background="#F4F1EA" BorderBrush="#141414" BorderThickness="2" CornerRadius="0"/>
+                </StackPanel>
+
+                <StackPanel Spacing="4">
+                    <TextBlock Text="ПРОИЗВОДИТЕЛЬ *" FontWeight="Bold"/>
+                    <ComboBox Name="ManufacturerComboBox" HorizontalAlignment="Stretch" Background="#F4F1EA" BorderBrush="#141414" BorderThickness="2" CornerRadius="0"
+                              ItemsSource="{Binding manufacturers}"
+                              SelectedItem="{Binding _product.Manufacturer}">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate x:DataType="entities:Manufacturer">
+                                <TextBlock Text="{Binding Name}"/>
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+                </StackPanel>
+
+                <StackPanel Spacing="4">
+                    <TextBlock Text="КАТЕГОРИЯ *" FontWeight="Bold"/>
+                    <ComboBox Name="CategoryComboBox" HorizontalAlignment="Stretch" Background="#F4F1EA" BorderBrush="#141414" BorderThickness="2" CornerRadius="0"
+                              ItemsSource="{Binding categories}"
+                              SelectedItem="{Binding _product.Category}">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate x:DataType="entities:Category">
+                                <TextBlock Text="{Binding CategoryName}"/>
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+                </StackPanel>
+
+                <StackPanel Spacing="4">
+                    <TextBlock Text="ПОДКАТЕГОРИЯ *" FontWeight="Bold"/>
+                    <ComboBox Name="SubcategoryComboBox" HorizontalAlignment="Stretch" Background="#F4F1EA" BorderBrush="#141414" BorderThickness="2" CornerRadius="0"
+                              ItemsSource="{Binding subcategories}"
+                              SelectedItem="{Binding _product.Subcategory}">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate x:DataType="entities:Subcategory">
+                                <TextBlock Text="{Binding SubcategoryName}"/>
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+                </StackPanel>
+
+                <StackPanel Spacing="4">
+                    <TextBlock Text="СОСТАВ МАТЕРИАЛОВ" FontWeight="Bold"/>
+                    <TextBox Name="CompositionTextBox" Text="{Binding _product.Composition}" Background="#F4F1EA" BorderBrush="#141414" BorderThickness="2" CornerRadius="0"/>
+                </StackPanel>
+
+                <StackPanel Spacing="4">
+                    <TextBlock Text="ОПИСАНИЕ" FontWeight="Bold"/>
+                    <TextBox Name="DescriptionTextBox" Text="{Binding _product.Description}" Height="60" AcceptsReturn="True" Background="#F4F1EA" BorderBrush="#141414" BorderThickness="2" CornerRadius="0"/>
+                </StackPanel>
+
+                <TextBlock Name="ErrorTextBlock" Foreground="#FF3B30" FontWeight="Bold" IsVisible="False" HorizontalAlignment="Center"/>
+
+                <StackPanel Orientation="Horizontal" Spacing="12" HorizontalAlignment="Center" Margin="0,10,0,0">
+                    <Button Name="OkButton" Click="OkButton_OnClick" Content="СОХРАНИТЬ_В_БД" 
+                            Background="#141414" Foreground="#D4FF00" FontWeight="Bold" BorderBrush="#141414" BorderThickness="2" CornerRadius="0" Width="160" HorizontalContentAlignment="Center"/>
+                    <Button Name="CancelButton" Click="CancelButton_OnClick" Content="ОТМЕНА" 
+                            Background="#FFFFFF" Foreground="#141414" FontWeight="Bold" BorderBrush="#141414" BorderThickness="2" CornerRadius="0" Width="130" HorizontalContentAlignment="Center"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+    </ScrollViewer>
+</UserControl>
+
+
+
+

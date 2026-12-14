@@ -1,0 +1,113 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"             
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"             
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"            
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"            
+             xmlns:vm="using:obuv.AllUserControl"
+             xmlns:entities="using:obuv.Entities"
+             x:Class="obuv.AllUserControl.MainUC"
+             x:DataType="vm:MainUC"
+             Loaded="Control_OnLoaded"
+             FontFamily="Calibri"
+             Background="#FFFFFF"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450">
+
+    <Grid RowDefinitions="Auto, *, Auto">
+        <Border Grid.Row="0" Background="#FFFFFF" BorderBrush="#141414" BorderThickness="3" Margin="14,14,14,8" Padding="12">
+            <Grid ColumnDefinitions="*, Auto">
+                <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="10">
+                    <TextBox Name="SearchTextBox" Width="230" Watermark="ПОИСК_ПО_БАЗЕ..." 
+                             VerticalAlignment="Center" Background="#F4F1EA" BorderBrush="#141414" BorderThickness="2" CornerRadius="0"
+                             TextChanged="SearchTextBox_OnTextChanged"/>
+                    
+                    <ComboBox Name="ManufacturerFilterComboBox" Width="210" VerticalAlignment="Center" 
+                              Background="#F4F1EA" BorderBrush="#141414" BorderThickness="2" CornerRadius="0"
+                              SelectionChanged="ManufacturerFilterComboBox_OnSelectionChanged">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate x:DataType="entities:Manufacturer">
+                                <TextBlock Text="{Binding Name}"/>
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+
+                    <ComboBox Name="SortComboBox" Width="200" VerticalAlignment="Center" 
+                              Background="#F4F1EA" BorderBrush="#141414" BorderThickness="2" CornerRadius="0" SelectedIndex="0"
+                              SelectionChanged="SortComboBox_OnSelectionChanged">
+                        <ComboBoxItem Content="СОРТ: ПО УМОЛЧАНИЮ"/>
+                        <ComboBoxItem Content="ЦЕНА: ВОЗРАСТАНИЕ "/>
+                        <ComboBoxItem Content="ЦЕНА: УБЫВАНИЕ "/>
+                    </ComboBox>
+                </StackPanel>
+
+                <Border Grid.Column="1" Background="#141414" Padding="10,6" VerticalAlignment="Center">
+                    <TextBlock Name="CountTextBlock" FontWeight="Bold" Foreground="#D4FF00"/>
+                </Border>
+            </Grid>
+        </Border>
+        <ListBox Name="ProductListBox" 
+                 Grid.Row="1" 
+                 Margin="14,0"
+                 ItemsSource="{Binding ProductList}"
+                 SelectionChanged="ProductListBox_OnSelectionChanged"
+                 Background="Transparent">
+            <ListBox.ItemTemplate>
+                <DataTemplate x:DataType="entities:Product">
+                    <Border BorderBrush="#141414" BorderThickness="3" Margin="0,6" Padding="12" Background="{Binding RowBackground}">
+                        <Grid ColumnDefinitions="Auto, *, Auto">
+                            <Border Grid.Column="0" BorderBrush="#141414" BorderThickness="2" Background="#F4F1EA" Padding="4" VerticalAlignment="Center">
+                                <Image Width="105" Height="105" Source="{Binding ImagePath}" />
+                            </Border>
+
+                            <StackPanel Grid.Column="1" Orientation="Vertical" Margin="16,0" Spacing="4">
+                                <Border Background="#141414" Padding="6,2" HorizontalAlignment="Left">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="{Binding Category.CategoryName}" FontWeight="Bold" Foreground="#D4FF00" />
+                                        <TextBlock Text=" // " Foreground="#FFFFFF" />
+                                        <TextBlock Text="{Binding Title}" FontWeight="Bold" Foreground="#FFFFFF" />
+                                    </StackPanel>
+                                </Border>
+
+                                <TextBlock Text="{Binding Description}" TextWrapping="Wrap" Foreground="#222222" FontSize="12"/>
+                                
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="СОСТАВ: " FontWeight="Bold" Foreground="#141414"/>
+                                    <TextBlock Text="{Binding Composition}" Foreground="#333333"/>
+                                </StackPanel>
+
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="БРЕНД: " FontWeight="Bold" Foreground="#141414"/>
+                                    <TextBlock Text="{Binding Manufacturer.Name}" Foreground="#141414"/>
+                                </StackPanel>
+                            </StackPanel>
+
+                            <Border Grid.Column="2" BorderBrush="#141414" BorderThickness="2,0,0,0" Padding="14,0,4,0" VerticalAlignment="Center" Width="165">
+                                <StackPanel Spacing="8">
+                                    <Border Background="#D4FF00" BorderBrush="#141414" BorderThickness="2" Padding="6,4">
+                                        <TextBlock Text="{Binding Price, StringFormat='{}{0} ₽'}" FontSize="18" FontWeight="Bold" HorizontalAlignment="Center" Foreground="#141414"/>
+                                    </Border>
+                                    <Border Background="#FFFFFF" BorderBrush="#141414" BorderThickness="2" Padding="6,3">
+                                        <TextBlock Text="{Binding TotalStock, StringFormat='ОСТАТОК: {0} шт.'}" FontWeight="Bold" HorizontalAlignment="Center" Foreground="#141414"/>
+                                    </Border>
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+
+        <Border Grid.Row="2" Background="#141414" BorderBrush="#D4FF00" BorderThickness="0,3,0,0" Margin="0,8,0,0" Padding="14,10">
+            <StackPanel Name="ButtonPanel" Orientation="Horizontal" Spacing="12">
+                <Button Name="AddButton" Click="AddButton_OnClick" Content="+ ДОБАВИТЬ ПОЗИЦИЮ"
+                        Background="#D4FF00" Foreground="#141414" FontWeight="Bold" CornerRadius="0"/>
+                <Button Name="EditButton" Click="EditButton_OnClick" Content="✎ РЕДАКТИРОВАТЬ"
+                        Background="#FFFFFF" Foreground="#141414" FontWeight="Bold" CornerRadius="0"/>
+                <Button Name="RemoveButton" Click="DeleteButton_OnClick" Content="✕ СПИСАТЬ (УДАЛИТЬ)"
+                        Background="#FF3B30" Foreground="#FFFFFF" FontWeight="Bold" CornerRadius="0"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>
+
+
+
+

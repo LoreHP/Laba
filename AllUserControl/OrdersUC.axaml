@@ -1,0 +1,43 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"            
+             xmlns:vm="using:obuv.AllUserControl"
+             xmlns:entities="using:obuv.Entities"
+             x:Class="obuv.AllUserControl.OrdersUC"
+             x:DataType="vm:OrdersUC"
+             FontFamily="Calibri"
+             Background="#FFFFFF"
+             mc:Ignorable="d">
+
+    <Grid RowDefinitions="Auto, *">
+        <Border Grid.Row="0" Background="#D2F6E7" Margin="10" Padding="10">
+            <TextBlock Text="Список заказов" FontSize="18" FontWeight="Bold" Foreground="#70B2AF"/>
+        </Border>
+
+        <ListBox Name="OrdersListBox" Grid.Row="1" Margin="10" ItemsSource="{Binding OrdersList}" Background="#FFFFFF">
+            <ListBox.ItemTemplate>
+                <DataTemplate x:DataType="entities:Order">
+                    <Border BorderBrush="#D2F6E7" BorderThickness="2" Margin="5" Padding="10" CornerRadius="5">
+                        <StackPanel Spacing="5">
+                            <StackPanel Orientation="Horizontal" Spacing="10">
+                                <TextBlock Text="{Binding Id, StringFormat='Заказ №{0}'}" FontWeight="Bold" FontSize="16" Foreground="#70B2AF"/>
+                                <TextBlock Text="{Binding OrderDate, StringFormat='от {0:dd.MM.yyyy}'}" VerticalAlignment="Center"/>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Spacing="5">
+                                <TextBlock Text="Клиент:" FontWeight="Bold"/>
+                                <TextBlock Text="{Binding User.LastName}"/>
+                                <TextBlock Text="{Binding User.FirstName}"/>
+                            </StackPanel>
+                            <TextBlock Text="{Binding OrderItems.Count, StringFormat='Позиций в заказе: {0}'}"/>
+                        </StackPanel>
+                    </Border>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+    </Grid>
+</UserControl>
+
+
+
+

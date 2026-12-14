@@ -1,0 +1,34 @@
+﻿<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="950" d:DesignHeight="600"
+        x:Class="obuv.MainWindow"
+        Title="Магазин Обуви">
+    <Grid RowDefinitions="Auto, *">
+        <Border Grid.Row="0" Background="#141414" BorderBrush="#D4FF00" BorderThickness="0,0,0,4" Padding="18,12">
+            <Grid ColumnDefinitions="Auto, *, Auto">
+                <Border Grid.Column="0" Background="#D4FF00" Padding="10,4" CornerRadius="0">
+                    <TextBlock Text="ОБУВЬ // ТЕРМИНАЛ" FontSize="18" FontWeight="Bold" Foreground="#141414"/>
+                </Border>
+
+                <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="12" Margin="25,0,0,0" VerticalAlignment="Center">
+                    <Button Name="ProductsNavButton" Click="ProductsNavButton_OnClick" Content="[ КАТАЛОГ ]"
+                            Background="#262626" Foreground="#D4FF00" BorderBrush="#D4FF00" BorderThickness="2" CornerRadius="0"/>
+                    <Button Name="OrdersNavButton" Click="OrdersNavButton_OnClick" Content="[ ЗАКАЗЫ ]"
+                            Background="#262626" Foreground="#D4FF00" BorderBrush="#D4FF00" BorderThickness="2" CornerRadius="0"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+                    <Border BorderBrush="#D4FF00" BorderThickness="1" Padding="8,4">
+                        <TextBlock Name="UserNameTextBlock" Foreground="#D4FF00" FontWeight="Bold" VerticalAlignment="Center"/>
+                    </Border>
+                    <Button Name="LogoutButton" Click="LogoutButton_OnClick" Content="ВЫХОД []"
+                            Background="#FF3B30" Foreground="#FFFFFF" FontWeight="Bold" CornerRadius="0"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <ContentControl Grid.Row="1" Name="MainContentControl"/>
+    </Grid>
+</Window>
